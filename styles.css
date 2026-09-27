@@ -60,6 +60,13 @@
   align-items: center;
 }
 
+/* Obsidian's group card is a filled panel with no outline; give our option groups
+   the same border as the preset cards below them, so every card in the tab reads
+   as one kind of thing. */
+.setting-group.wcp-settings-rows > .setting-items {
+  border: 1px solid var(--background-modifier-border);
+}
+
 /* ── Preset card ─────────────────────────────────────────────────────────────── */
 
 .wcp-preset-card {
