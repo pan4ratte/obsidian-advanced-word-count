@@ -68,8 +68,10 @@ export function renderChangelogNotice(parent: HTMLElement, options: ChangelogNot
   if (options.dismissedVersion === options.version) return;
 
   const card = parent.createDiv({ cls: "wcp-changelog-notice" });
-  setIcon(card.createSpan({ cls: "wcp-changelog-icon" }), "sparkles");
-  card.createSpan({ cls: "wcp-changelog-notice-text", text: t.changelogUpdated(options.version) });
+  // The icon and the text travel together, so they can be centered as one.
+  const message = card.createDiv({ cls: "wcp-changelog-message" });
+  setIcon(message.createSpan({ cls: "wcp-changelog-icon" }), "sparkles");
+  message.createSpan({ cls: "wcp-changelog-notice-text", text: t.changelogUpdated(options.version) });
   // A labelled button, so what opens the changelog says so — the version itself
   // is plain text.
   // The buttons share a wrapper so that, on a narrow pane, they drop together onto
@@ -80,7 +82,19 @@ export function renderChangelogNotice(parent: HTMLElement, options: ChangelogNot
 
   const dismiss = actions.createEl("button", { cls: "wcp-changelog-dismiss", text: t.changelogDismiss });
   setTooltip(dismiss, t.changelogBannerDismiss);
+
+  // Once the buttons have wrapped onto a line of their own, the message is
+  // centered above them. Where they wrap depends on how long the translated
+  // labels are, so it is measured, not guessed from a width. Centering changes
+  // only the alignment inside the message, never its width, so it cannot make
+  // the buttons fit back beside it and set the two flipping.
+  const stacking = new ResizeObserver(() => {
+    card.toggleClass("is-stacked", actions.offsetTop >= message.offsetTop + message.offsetHeight);
+  });
+  stacking.observe(card);
+
   dismiss.addEventListener("click", () => {
+    stacking.disconnect();
     options.onDismiss();
     if (card.win.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       card.remove();

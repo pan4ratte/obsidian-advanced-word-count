@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.7.1
+
+### Improvements and bug fixes
+
+* The update notification is easier to use on phones: its buttons get a line of their own and share it equally, and the text is larger and has more space around it.
+* When the notification's buttons don't fit beside the text, they move to a new line, and the text is centered above them.
+* Fixed a bug where, on touch screens, the "See what's new" button stayed highlighted after being tapped.
+* Fixed a bug where, on phones, headings in the changelog window were separated from the text by overly large gaps.
+
 ## 4.7.0
 
 ### New features
