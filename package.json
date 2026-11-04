@@ -29,7 +29,7 @@
     "stylelint-config-obsidianmd": "^0.1.0",
     "tslib": "2.4.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "repository": {
     "type": "git",
