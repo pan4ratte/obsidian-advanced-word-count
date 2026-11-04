@@ -2,8 +2,8 @@ import { App, Component, MarkdownRenderer, Modal, setIcon, setTooltip } from "ob
 import { localeTags, t } from "./locales";
 // Imported as text (esbuild's ".md" loader, see markdown.d.ts) and shipped inside
 // main.js, so the plugin can show the notes for the release it is running.
-import changelogEn from "./CHANGELOG.md";
-import changelogRu from "./CHANGELOG_RU.md";
+import changelogEn from "../CHANGELOG.md";
+import changelogRu from "../CHANGELOG_RU.md";
 
 // Translated changelogs by locale tag; any other language falls back to English.
 // A translation covers the newest release only, with older ones left in English.

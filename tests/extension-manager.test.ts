@@ -1,8 +1,8 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { __setRequestUrlHandler } from "./obsidian-stub";
-import { ExtensionManager } from "../extension-manager";
-import { ExtensionRegistry, Extension, ExtensionIndexEntry } from "../extensions";
-import type WordCountPlugin from "../main";
+import { ExtensionManager } from "../src/extension-manager";
+import { ExtensionRegistry, Extension, ExtensionIndexEntry } from "../src/extensions";
+import type WordCountPlugin from "../src/main";
 
 const REPO = "https://example.test/extensions/";
 

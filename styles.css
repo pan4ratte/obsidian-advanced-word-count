@@ -596,7 +596,7 @@
   color: var(--wcp-meter-color);
 }
 
-/* The outline. Sized in JS — see sizeRing() in gui.ts. Nothing here may set the
+/* The outline. Sized in JS — see sizeRing() in src/ui/view.ts. Nothing here may set the
    dash array or offset, which are measured from the block in pixels. */
 .wcp-limit-ring {
   position: absolute;
@@ -620,7 +620,7 @@
   stroke-linecap: butt;
 }
 
-/* Added a frame after the outline is first measured — see sizeRing() in gui.ts. */
+/* Added a frame after the outline is first measured — see sizeRing() in src/ui/view.ts. */
 .wcp-limit-ring.is-live rect {
   transition: stroke-dashoffset 0.4s ease, stroke 0.4s ease;
 }
@@ -923,11 +923,11 @@
   color: var(--text-muted);
 }
 
-/* The notice has a settings group of its own (see gui.ts), and Obsidian spaces
-   the next group from it with a margin on that group — a margin that outlives the
-   card: once dismissed, the group stands empty and the tab opens on a gap. So the
-   space is drawn by the card instead, and closes up with it. The notice's group
-   is the only card-less group followed by a group of rows (see
+/* The notice has a settings group of its own (see src/ui/settings-tab.ts), and
+   Obsidian spaces the next group from it with a margin on that group — a margin
+   that outlives the card: once dismissed, the group stands empty and the tab opens
+   on a gap. So the space is drawn by the card instead, and closes up with it. The
+   notice's group is the only card-less group followed by a group of rows (see
    getSettingDefinitions). */
 .wcp-settings-group + .wcp-settings-rows {
   margin-top: 0;
@@ -1109,8 +1109,9 @@
 /* The modal scrolls vertically once the list is long. Reserve an equal gutter on
    both edges so the appearing scrollbar doesn't shove the content leftward — the
    layout stays symmetric whether or not the scrollbar is present. The padding/scroll
-   frame is the outer .modal element (see the note in gui.ts), but cover .modal-content
-   too so the gutter lands on whichever one actually scrolls. */
+   frame is the outer .modal element (see the note in
+   src/ui/modals/extension-browser.ts), but cover .modal-content too so the gutter
+   lands on whichever one actually scrolls. */
 .wcp-ext-modal,
 .wcp-ext-modal .modal-content {
   scrollbar-gutter: stable both-edges;
@@ -1161,8 +1162,9 @@
 
 /* Edge "more filters" affordances: a chevron pinned to each cut-off edge of the row
    over a fade, so hidden chips read as "there's more". Created only on desktop
-   (gui.ts) and slid into view by scroll position via .is-visible — the right one
-   while not scrolled to the end, the left one while scrolled away from the start. */
+   (src/ui/modals/extension-browser.ts) and slid into view by scroll position via
+   .is-visible — the right one while not scrolled to the end, the left one while
+   scrolled away from the start. */
 .wcp-ext-filters-more,
 .wcp-ext-filters-less {
   position: absolute;

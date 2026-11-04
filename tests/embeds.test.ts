@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseEmbeds, removeEmbeds, expandEmbeds, EmbedLink, EmbeddedNote } from "../embeds";
+import { parseEmbeds, removeEmbeds, expandEmbeds, EmbedLink, EmbeddedNote } from "../src/embeds";
 
 // Each embed as "path#subpath", for compact comparisons.
 const targets = (text: string) => parseEmbeds(text).map((l) => l.path + l.subpath);

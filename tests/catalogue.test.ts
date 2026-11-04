@@ -2,9 +2,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ExtensionRegistry, resolveInstallOrder, validateExtension, Extension, ExtensionIndex } from "../extensions";
-import { computeFull, defaultPreset, Preset } from "../metrics";
-import { canvasScope, canvasTextSources } from "../canvas";
+import { ExtensionRegistry, resolveInstallOrder, validateExtension, Extension, ExtensionIndex } from "../src/extensions";
+import { computeFull, defaultPreset, Preset } from "../src/metrics";
+import { canvasScope, canvasTextSources } from "../src/canvas";
 
 // The shipped catalogue lives in ../extensions: index.json plus one JSON per
 // extension, grouped into metrics/, settings/ and presets/ subfolders.

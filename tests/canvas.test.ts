@@ -11,9 +11,9 @@ import {
   CanvasCardType,
   CanvasLabelType,
   CanvasViewInternal,
-} from "../canvas";
-import { EmbeddedNotes } from "../embeds";
-import { computeMetrics, defaultPreset } from "../metrics";
+} from "../src/canvas";
+import { EmbeddedNotes } from "../src/embeds";
+import { computeMetrics, defaultPreset } from "../src/metrics";
 
 const text = (id: string, t: string, at: Partial<Record<"x" | "y" | "width" | "height", number>> = {}) =>
   ({ id, type: "text", text: t, x: 0, y: 0, width: 100, height: 100, ...at });

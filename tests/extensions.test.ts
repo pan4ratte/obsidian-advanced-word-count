@@ -15,8 +15,8 @@ import {
   PresetExtension,
   PresetExportMeta,
   SettingExtension,
-} from "../extensions";
-import { computeFull, defaultPreset, Preset } from "../metrics";
+} from "../src/extensions";
+import { computeFull, defaultPreset, Preset } from "../src/metrics";
 
 // ── Fixtures ────────────────────────────────────────────────────────────────────
 

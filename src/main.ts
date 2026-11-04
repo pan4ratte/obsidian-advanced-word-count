@@ -30,7 +30,8 @@ import {
   canvasSelection,
   canvasTextSources,
 } from "./canvas";
-import { MetricsView, WordCountSettingTab } from "./gui";
+import { MetricsView } from "./ui/view";
+import { WordCountSettingTab } from "./ui/settings-tab";
 import { ChangelogModal } from "./changelog";
 
 // ── Plugin ────────────────────────────────────────────────────────────────────

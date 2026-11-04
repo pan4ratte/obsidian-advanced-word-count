@@ -15,8 +15,8 @@ import {
   reorderMetrics,
   METRIC_ORDER,
   Preset,
-} from "../metrics";
-import { ExtensionRegistry } from "../extensions";
+} from "../src/metrics";
+import { ExtensionRegistry } from "../src/extensions";
 
 // Helper: build a preset with overrides and count one input string.
 const count = (raw: string, overrides: Partial<Preset> = {}) =>
