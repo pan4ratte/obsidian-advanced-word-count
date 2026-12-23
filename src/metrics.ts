@@ -454,8 +454,10 @@ function countMarkdownLinks(text: string): number {
 }
 
 function countWikiLinks(text: string): number {
-  // Exclude embeds (![[...]]) — those are counted separately.
-  return (text.match(/(?<!!)\[\[[^\]]{0,500}\]\]/g) ?? []).length;
+  // Exclude embeds (![[...]]) — those are counted separately. The leading "!" is
+  // captured and filtered out rather than excluded with a lookbehind, which iOS
+  // before 16.4 can't parse (the whole plugin would fail to load there).
+  return (text.match(/!?\[\[[^\]]{0,500}\]\]/g) ?? []).filter((m) => !m.startsWith("!")).length;
 }
 
 function countCitekeys(text: string): number {

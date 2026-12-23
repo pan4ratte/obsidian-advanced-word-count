@@ -176,6 +176,8 @@ describe("structural metrics", () => {
 
   it("counts wiki links but not embeds", () => {
     expect(count("[[A]] and ![[B]]").wikiLinks).toBe(1);
+    // Adjacent links and embeds, with nothing between them.
+    expect(count("[[A]][[B]]![[C]][[D]]").wikiLinks).toBe(3);
   });
 
   it("counts embeds", () => {

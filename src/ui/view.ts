@@ -383,7 +383,9 @@ export class MetricsView extends ItemView {
    *  only gap with no block above it), every other block places after itself. */
   private dropPlace(block: HTMLElement): "before" | "after" {
     const prev = block.previousElementSibling;
-    const isFirst = !(prev instanceof HTMLElement && prev.hasClass("wcp-metric-block"));
+    // instanceOf (not instanceof) also works in popout windows, which have their
+    // own HTMLElement class.
+    const isFirst = !(prev?.instanceOf(HTMLElement) && prev.hasClass("wcp-metric-block"));
     return isFirst ? "before" : "after";
   }
 
@@ -391,8 +393,8 @@ export class MetricsView extends ItemView {
    *  another pane or a popout window are ignored). */
   private blockFromPoint(x: number, y: number): HTMLElement | null {
     const el = this.contentEl.ownerDocument.elementFromPoint(x, y);
-    const block = el instanceof Element ? el.closest(".wcp-metric-block") : null;
-    return block instanceof HTMLElement && this.contentEl.contains(block) ? block : null;
+    const block = el?.closest(".wcp-metric-block");
+    return block?.instanceOf(HTMLElement) && this.contentEl.contains(block) ? block : null;
   }
 
   private keyForBlock(block: HTMLElement): string | null {

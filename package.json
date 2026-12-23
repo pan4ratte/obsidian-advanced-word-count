@@ -18,12 +18,12 @@
   "license": "AGPL-3.0",
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.61.0",
-    "@typescript-eslint/parser": "^8.61.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "esbuild": "^0.28.1",
-    "eslint": "^10.8.0",
-    "eslint-plugin-obsidianmd": "^0.4.1",
-    "moment": "^2.29.4",
+    "eslint": "^10.17.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "moment": "^2.31.0",
     "obsidian": "latest",
     "stylelint": "^17.15.0",
     "stylelint-config-obsidianmd": "^0.1.0",
@@ -39,5 +39,10 @@
   "bugs": {
     "url": "https://github.com/pan4ratte/obsidian-advanced-word-count/issues"
   },
-  "homepage": "https://github.com/pan4ratte/obsidian-advanced-word-count#readme"
+  "homepage": "https://github.com/pan4ratte/obsidian-advanced-word-count#readme",
+  "overrides": {
+    "eslint-plugin-n": {
+      "minimatch": "^11.0.8"
+    }
+  }
 }
