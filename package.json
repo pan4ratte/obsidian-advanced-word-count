@@ -10,6 +10,7 @@
     "lint:ts": "eslint .",
     "lint:css": "stylelint \"**/*.css\" --ignore-disables",
     "docs:catalogue": "node scripts/gen-catalogue.js",
+    "screenshots": "node scripts/screenshots/run.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

@@ -1,0 +1,101 @@
+{
+  "nodes": [
+    {
+      "id": "g",
+      "type": "group",
+      "x": -40,
+      "y": -60,
+      "width": 700,
+      "height": 340,
+      "label": "What pulls",
+      "color": "5"
+    },
+    {
+      "id": "moon",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": 220,
+      "text": "### The Moon\n\nPulls the near side harder than the far one, and does most of the work.",
+      "color": "5"
+    },
+    {
+      "id": "sun",
+      "type": "text",
+      "x": 320,
+      "y": 0,
+      "width": 300,
+      "height": 220,
+      "text": "### The Sun\n\nFar heavier, but so distant that it raises less than half the tide.",
+      "color": "5"
+    },
+    {
+      "id": "spring",
+      "type": "text",
+      "x": 0,
+      "y": 360,
+      "width": 300,
+      "height": 200,
+      "text": "### Spring tides\n\nBoth pull along one line: the range is at its largest."
+    },
+    {
+      "id": "neap",
+      "type": "text",
+      "x": 320,
+      "y": 360,
+      "width": 300,
+      "height": 200,
+      "text": "### Neap tides\n\nThey pull at right angles: the range is at its least."
+    },
+    {
+      "id": "slack",
+      "type": "file",
+      "file": "Slack water.md",
+      "x": 740,
+      "y": 360,
+      "width": 320,
+      "height": 200
+    },
+    {
+      "id": "coast",
+      "type": "text",
+      "x": 740,
+      "y": 0,
+      "width": 320,
+      "height": 220,
+      "text": "### The coast\n\nHow much does a narrowing bay add? Look up the Bay of Fundy.",
+      "color": "3"
+    }
+  ],
+  "edges": [
+    {
+      "id": "moonspring",
+      "fromNode": "moon",
+      "fromSide": "bottom",
+      "toNode": "spring",
+      "toSide": "top"
+    },
+    {
+      "id": "sunneap",
+      "fromNode": "sun",
+      "fromSide": "bottom",
+      "toNode": "neap",
+      "toSide": "top"
+    },
+    {
+      "id": "sunspring",
+      "fromNode": "sun",
+      "fromSide": "bottom",
+      "toNode": "spring",
+      "toSide": "top"
+    },
+    {
+      "id": "neapslack",
+      "fromNode": "neap",
+      "fromSide": "right",
+      "toNode": "slack",
+      "toSide": "left"
+    }
+  ]
+}

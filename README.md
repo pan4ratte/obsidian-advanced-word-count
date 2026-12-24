@@ -39,6 +39,10 @@ The buttons in a preset's header let you duplicate it — handy for making a var
 * You can also reorder the metrics in the right pane by dragging them — the new order is applied to the status bar as well (drag-and-drop on mobile devices is experimental for now).
 * Every metric — built-in or community — can be renamed to your liking in **Set custom labels**, separately for the status bar and the right pane, or left without a label at all so only its number is shown.
 
+<div align="center">
+  <img src="media/4-progress-styles.png" width="100%" />
+</div>
+
 ### 3. Track many different counting metrics
 
 * Essentials:
@@ -76,6 +80,10 @@ You can specify, how formatting elements will be counted:
 | **Ignore HTML tags**		         | HTML tags like `<b> … </b>` etc. will be counted		          | HTML tags will be ignored 	   		|
 
 ### 5. Count canvases and embedded notes
+
+<div align="center">
+  <img src="media/5-canvas.png" width="100%" />
+</div>
 
 * **Obsidian Canvas is supported.** In a canvas, the counters show metrics for the whole document, for the selected cards, and for the card being edited.
 * **Counting text in embedded notes.** An option in the settings lets you include the notes embedded in the current one in the counts. Whole-note `![[Note]]`, heading `![[Note#Heading]]` and block `![[Note#^block]]` embeds are supported, nested embeds are counted too, as are embeds inside canvas cards. Handy for a book or a thesis assembled from embedded chapters.
