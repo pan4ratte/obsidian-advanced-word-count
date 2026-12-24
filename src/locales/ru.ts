@@ -38,6 +38,13 @@ const ru = {
   changelogDismiss: "Скрыть",
   changelogBannerDismiss: "Скрыть до следующего обновления",
 
+  // ── Donation ───────────────────────────────────────────────────────────────
+  donationTitle: "Нравится Advanced Word Count?",
+  donationText: { before: "Поддержите разработку этого и ", link: "других", after: " бесплатных плагинов" },
+  donationKoFi: "Ko-fi",
+  donationRuCards: "RU карты",
+  donationDismissTooltip: "Больше не показывать",
+
   // ── Settings page ──────────────────────────────────────────────────────────
 
   settingsSectionGeneral: "Основные",

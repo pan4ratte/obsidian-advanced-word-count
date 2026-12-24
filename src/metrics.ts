@@ -130,6 +130,9 @@ export interface WordCountSettings {
   // The release whose "what's new" notice was dismissed in the settings. Never
   // drawn as a setting.
   dismissedChangelogVersion: string;
+  // Whether the suggestion to donate was dismissed in the settings, which is for
+  // good. Never drawn as a setting.
+  donationDismissed: boolean;
 
   // ── Extensions ──────────────────────────────────────────────────────────────
   // Validated definitions of every installed community extension. They live in
@@ -294,6 +297,7 @@ export const DEFAULT_SETTINGS: WordCountSettings = {
   limitWarningsStyle: "color",
   countEmbeddedNotes: false,
   dismissedChangelogVersion: "",
+  donationDismissed: false,
   installedExtensions: [],
   extensionRepoUrl: DEFAULT_EXTENSION_REPO_URL,
   autoUpdateExtensions: false,

@@ -41,6 +41,14 @@ const en = {
   changelogDismiss: "Dismiss",
   changelogBannerDismiss: "Dismiss until the next update",
 
+  // ── Donation ───────────────────────────────────────────────────────────────
+  donationTitle: "Enjoying Advanced Word Count?",
+  // The link opens the plugin store at the author's plugins.
+  donationText: { before: "Support the development of this and ", link: "other", after: " free plugins" },
+  donationKoFi: "Ko-fi",
+  donationRuCards: "RU cards",
+  donationDismissTooltip: "Don't show again",
+
   // ── Settings page ──────────────────────────────────────────────────────────
 
   settingsSectionGeneral: "General",

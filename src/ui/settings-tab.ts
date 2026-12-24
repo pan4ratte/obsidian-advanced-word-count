@@ -15,6 +15,7 @@ import {
   defaultPreset,
 } from "../metrics";
 import { renderChangelogNotice } from "../changelog";
+import { renderDonationNotice } from "./donation-notice";
 import { MetricExtension, PresetExportMeta, SettingExtension, presetDependencyIds, presetExtensionFrom, presetIndexEntryFrom } from "../extensions";
 
 import { handle } from "./utils";
@@ -77,20 +78,21 @@ export class WordCountSettingTab extends PluginSettingTab {
       both: t.displayMethodBoth,
     };
     return [
-      // The changelog notice, first in the tab. Its own group with the card blanked
-      // (see .wcp-settings-group), since the notice draws its own.
+      // The notices, first in the tab. Their own group with the card blanked (see
+      // .wcp-settings-group), since each notice draws its own.
       {
         type: "group",
         cls: "wcp-settings-group",
         items: [
-          // What the running release brought, until dismissed. Not searchable: once
-          // dismissed the row is empty, and a search would land on nothing.
+          // What the running release brought and a suggestion to donate, each until
+          // dismissed. Not searchable: once dismissed the row is empty, and a search
+          // would land on nothing.
           {
             name: t.commandShowChangelog,
             searchable: false,
             render: (setting) => {
               setting.settingEl.addClass("wcp-settings-anchor", "wcp-settings-anchor-bare");
-              const root = this.anchorRoot(setting, "wcp-changelog-root");
+              const root = this.anchorRoot(setting, "wcp-notices");
               root.empty();
               const version = this.plugin.manifest.version;
               renderChangelogNotice(root, {
@@ -102,6 +104,12 @@ export class WordCountSettingTab extends PluginSettingTab {
                   void this.plugin.saveSettings();
                 },
               });
+              if (!this.plugin.settings.donationDismissed) {
+                renderDonationNotice(root, this.app, () => {
+                  this.plugin.settings.donationDismissed = true;
+                  void this.plugin.saveSettings();
+                });
+              }
             },
           },
         ],

@@ -901,143 +901,151 @@
   box-shadow: 0 0 0 1px var(--color-red);
 }
 
-/* ── Changelog notice and modal ───────────────────────────────────────────────
+/* ── Settings notices and changelog modal ───────────────────────────────────────────────
    Borrowed from the sibling Citation Suite plugin, so the changelogs of the
    plugins read alike. */
 
-/* What this release brought, as a card under the plugin description, until it is
-   dismissed. `overflow` is for the closing: the card is animated down to no
-   height, and what stands in it is cut rather than spilling over what's below. */
-.wcp-changelog-notice {
+/* A card at the head of the settings, until it is dismissed: what this release
+   brought, and a suggestion to donate (see src/ui/notice.ts). Tinted the way
+   Obsidian's info callout is, with the icon in a round badge, like the notices of
+   the sibling Pandoc GUI plugin. `overflow` is for the closing: the card is
+   animated down to no height, and what stands in it is cut rather than spilling
+   over what's below. */
+.wcp-notice {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--size-4-2);
+  gap: var(--size-4-3);
   margin-bottom: 16px;
-  padding: var(--size-4-2) var(--size-4-4);
-  border: 1px solid var(--background-modifier-border);
+  padding: var(--size-4-3) var(--size-4-4);
+  border: 1px solid rgb(var(--color-blue-rgb), 0.3);
   border-radius: var(--setting-items-radius);
-  background: var(--setting-items-background);
+  background-color: rgb(var(--color-blue-rgb), 0.08);
   overflow: hidden;
   font-size: var(--font-ui-smaller);
   color: var(--text-muted);
 }
 
-/* The notice has a settings group of its own (see src/ui/settings-tab.ts), and
+/* The notices have a settings group of their own (see src/ui/settings-tab.ts), and
    Obsidian spaces the next group from it with a margin on that group — a margin
-   that outlives the card: once dismissed, the group stands empty and the tab opens
-   on a gap. So the space is drawn by the card instead, and closes up with it. The
-   notice's group is the only card-less group followed by a group of rows (see
+   that outlives the cards: once dismissed, the group stands empty and the tab opens
+   on a gap. So the space is drawn by the cards instead, and closes up with them.
+   The notices' group is the only card-less group followed by a group of rows (see
    getSettingDefinitions). */
 .wcp-settings-group + .wcp-settings-rows {
   margin-top: 0;
 }
 
-.wcp-changelog-root .wcp-changelog-notice {
-  margin-bottom: calc(16px + var(--size-4-6));
+/* Notices stand closer to each other than to the settings below. */
+.wcp-notice:not(:last-child) {
+  margin-bottom: var(--size-4-2);
 }
 
 /* The icon and the text. Grows to fill the row, but wants at least ~16em: when
    there isn't that much room beside the buttons, the buttons wrap under it
    instead of squeezing it. */
-.wcp-changelog-message {
+.wcp-notice-message {
   display: flex;
   flex: 1 1 16em;
   align-items: center;
-  gap: var(--size-4-2);
+  gap: var(--size-4-3);
   min-width: 0;
 }
 
-/* With the buttons wrapped onto their own line (see changelog.ts), the message
-   is centered above them — icon and text as one, and every line of the text
-   when it wraps — and given room above and below, so it stands as the card's
-   heading rather than hugging its edge and the buttons. Only the alignment and
-   the height change, never the message's width, which decides the wrapping. */
-.wcp-changelog-notice.is-stacked .wcp-changelog-message {
-  justify-content: center;
+/* With the buttons wrapped onto their own line (see src/ui/notice.ts), the message
+   is given room above and below, so it stands as the card's heading rather than
+   hugging its edge and the buttons. */
+.wcp-notice.is-stacked .wcp-notice-message {
   padding-block: var(--size-4-2);
-  text-align: center;
 }
 
-.wcp-changelog-notice-text {
+/* The title, and under it the text if the notice has one. */
+.wcp-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
   min-width: 0;
-  color: var(--text-accent);
+}
+
+.wcp-notice-title {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
 }
 
 /* Marks the card as an announcement rather than another settings note. */
-.wcp-changelog-icon {
-  --wcp-changelog-icon-size: var(--icon-s);
+.wcp-notice-icon {
+  --wcp-notice-icon-size: var(--icon-s);
 
   display: flex;
   flex: none;
-  color: var(--text-accent);
+  align-items: center;
+  justify-content: center;
+  width: var(--size-4-8);
+  height: var(--size-4-8);
+  border-radius: 50%;
+  background-color: rgb(var(--color-blue-rgb), 0.15);
+  color: rgb(var(--color-blue-rgb));
 }
 
 /* Sized through a property on the icon, so a layout can resize it (see the
    phone rules below) without a second, competing rule on the svg itself. */
-.wcp-changelog-icon svg {
-  width: var(--wcp-changelog-icon-size);
-  height: var(--wcp-changelog-icon-size);
+.wcp-notice-icon svg {
+  width: var(--wcp-notice-icon-size);
+  height: var(--wcp-notice-icon-size);
 }
 
 /* Right-aligned whether beside the text or wrapped under it. */
-.wcp-changelog-actions {
+.wcp-notice-actions {
   display: flex;
   gap: var(--size-4-2);
   margin-left: auto;
 }
 
-/* The two buttons, both plain at rest. */
-.wcp-changelog-open,
-.wcp-changelog-dismiss {
+/* The buttons, all plain at rest. */
+.wcp-notice-action,
+.wcp-notice-dismiss {
   flex: none;
   font-size: var(--font-ui-smaller);
 }
 
 /* On a phone the card has the screen's whole width to itself, and the smallest
    text size reads as cramped there. The text steps up a size — Obsidian scales
-   its sizes with the reading text on phones — with the icon to match, room to
-   wrap onto a second line, and more space around it. The buttons keep their
-   own size, set above. */
-.is-phone .wcp-changelog-notice {
-  gap: var(--size-4-3);
-  padding: var(--size-4-3) var(--size-4-4);
-}
-
-.is-phone .wcp-changelog-notice-text {
+   its sizes with the reading text on phones — with the icon to match and room to
+   wrap onto a second line. The buttons keep their own size, set above. */
+.is-phone .wcp-notice-text {
   font-size: var(--font-ui-small);
   line-height: var(--line-height-normal);
 }
 
-.is-phone .wcp-changelog-icon {
-  --wcp-changelog-icon-size: var(--icon-m);
+.is-phone .wcp-notice-icon {
+  --wcp-notice-icon-size: var(--icon-m);
 }
 
-/* On a phone the two buttons get a line of their own and share it equally,
-   each as wide as half the card: easy to hit with a thumb, and never pushed to
+/* On a phone the buttons get a line of their own and share it equally: easy to hit with a thumb, and never pushed to
    the card's far edge. */
-.is-phone .wcp-changelog-actions {
+.is-phone .wcp-notice-actions {
   flex: 1 1 100%;
   margin-left: 0;
 }
 
-.is-phone .wcp-changelog-open,
-.is-phone .wcp-changelog-dismiss {
+.is-phone .wcp-notice-action,
+.is-phone .wcp-notice-dismiss {
   flex: 1 1 0;
 }
 
-/* "See what's new" takes the accent only under the pointer (or keyboard focus).
+/* A button that opens something takes the accent only under the pointer (or keyboard focus).
    Scoped under the card to out-rank Obsidian's own button:hover. The hover half
    is kept to devices with a real pointer: a touch screen would leave the
    button accented after it was tapped, as if it were still selected. */
 @media (hover: hover) {
-  .wcp-changelog-notice .wcp-changelog-open:hover {
+  .wcp-notice .wcp-notice-action:hover {
     background-color: var(--interactive-accent-hover);
     color: var(--text-on-accent);
   }
 }
 
-.wcp-changelog-notice .wcp-changelog-open:focus-visible {
+.wcp-notice .wcp-notice-action:focus-visible {
   background-color: var(--interactive-accent-hover);
   color: var(--text-on-accent);
 }

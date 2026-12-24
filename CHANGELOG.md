@@ -4,8 +4,10 @@
 
 ### Improvements and bug fixes
 
+* The plugin settings now have a card suggesting to support the development of the plugins. Once dismissed, it never appears again.
 * The update notification is easier to use on phones: its buttons get a line of their own and share it equally, and the text is larger and has more space around it.
-* When the notification's buttons don't fit beside the text, they move to a new line, and the text is centered above them.
+* When the notification's buttons don't fit beside the text, they move to a new line below it.
+* The update notification has a new look, matching the support card.
 * Fixed a bug where, on touch screens, the "See what's new" button stayed highlighted after being tapped.
 * Fixed a bug where, on phones, headings in the changelog window were separated from the text by overly large gaps.
 * Fixed a bug where, when dragging metrics in a right pane opened in a separate window, the metric was placed before the chosen spot instead of after it.

@@ -106,6 +106,7 @@ export function prepareVault(catalogue) {
     limitWarningsDisplayMethod: 'both',
     limitWarningsStyle: 'color',
     dismissedChangelogVersion: read(join(REPO, 'manifest.json')).version,
+    donationDismissed: true,
     installedExtensions: EXTENSIONS.map(extension),
     extensionRepoUrl: catalogue,
   });
