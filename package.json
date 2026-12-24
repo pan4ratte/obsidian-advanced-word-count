@@ -1,6 +1,6 @@
 {
   "name": "advanced-word-count",
-  "version": "4.7.0",
+  "version": "4.7.1",
   "description": "Create complex word count presets and display them in the status bar or in a sidebar tab. Install dozens of community presets, custom metrics, and settings from the extension store.",
   "main": "main.js",
   "scripts": {
