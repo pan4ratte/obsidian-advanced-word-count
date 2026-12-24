@@ -5,7 +5,8 @@
 </div>
 
 <div align="center">
-<a href="https://pay.cloudtips.ru/p/c0e8eac4"><img alt="badge" src="https://shieldcn.dev/badge/Поддержать%20разработку-(RU%20карты).svg?size=lg&amp;logo=ri%3AFaHeart&amp;logoColor=ef4444&amp;color=09090b&amp;labelTextColor=ef4444"></a>
+<a href="https://pay.cloudtips.ru/p/c0e8eac4"><img alt="badge" src="https://shieldcn.dev/badge/Поддержать-(RU%20карты).svg?size=lg&amp;logo=ri%3AFaHeart&amp;logoColor=ef4444&amp;color=09090b&amp;labelTextColor=ef4444"></a>
+<a href="https://ko-fi.com/pan4ratte"><img alt="Ko-fi" src="https://shieldcn.dev/badge/Поддержать%20на-Ko--fi.svg?size=lg&amp;logo=kofi&amp;logoColor=ef4444&amp;color=09090b&amp;labelTextColor=ef4444"></a>
 </div>
 <div align="center">
 Данный плагин позволяет создавать сложные пресеты счётчиков слов, которые будут отображаться в строке состояния или в правой боковой панели. Устанавливайте десятки пресетов сообщества, метрик и настроек из магазина внутри плагина для расширения возможностей.
